@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sapobobo</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><span class="mark">◷</span><div><strong id="panelTitle">Alertas personalizados</strong><small>Um lembrete para cuidar de você.</small></div><span id="badge">ATIVO</span></header>
+<main>
+ <section class="card">
+  <img id="preview" src="reminder.png" alt="Sapo do Sapobobo"><h1 id="previewTitle">Larga esse youtube!</h1><p id="previewMessage"></p>
+  <div id="reminderActions" class="buttons"><button type="button" id="snoozeOne">Adiar 1 min</button><button type="button" id="snooze" class="secondary">Adiar 5 min</button></div>
+  <div id="pomodoroActions" hidden>
+   <button type="button" id="startNext" class="wide" hidden>Começar próxima etapa</button>
+   <div id="pomStageControls" class="buttons"><button type="button" id="pausePomodoro">Pausar</button><button type="button" id="stopPomodoro" class="secondary">Parar</button></div>
+   <button type="button" id="restartPomodoro" class="wide" hidden>Iniciar Pomodoro</button>
+   <details id="extraTimerActions" class="compact"><summary>Mais controles</summary><div class="buttons"><button type="button" id="pomSnoozeOne" class="secondary">+1 min</button><button type="button" id="pomSnooze" class="secondary">+5 min</button></div><button type="button" id="pomRestart" class="secondary wide">Reiniciar ciclo</button></details>
+  </div>
+  <p id="next" class="muted"></p><p id="pomodoroStatus" class="muted" hidden></p>
+ </section>
+ <p id="feedback" role="status" aria-live="polite"></p>
+ <details id="dailySummary" class="section" hidden><summary>Resumo de foco</summary><section class="daily"><div class="stats"><span><b id="todayCompleted">0</b> focos hoje</span><span><b id="todayMinutes">0 min</b> cronometrados</span></div><details id="weekDetails" class="compact"><summary>Últimos 7 dias</summary><p id="weekTotals" class="muted"></p><table><thead><tr><th>Dia</th><th>Focos</th><th>Tempo</th></tr></thead><tbody id="weekRows"></tbody></table></details></section></details>
+ <details id="customize" class="section"><summary>Personalizar lembretes</summary>
+  <form id="form">
+   <label>Modo<select id="mode"><option value="reminders">Lembretes programados</option><option value="pomodoro">Pomodoro</option></select></label>
+   <label class="check"><input type="checkbox" id="enabled"> Ativar lembretes / temporizador</label>
+   <fieldset id="pomodoroFields" hidden><legend>Duração das etapas</legend><div class="row"><label>Foco (min)<input id="focusMinutes" type="number" min="1" max="180" required></label><label>Pausa curta (min)<input id="shortBreak" type="number" min="1" max="180" required></label></div><div class="row"><label>Pausa longa (min)<input id="longBreak" type="number" min="1" max="180" required></label><label>Focos até a pausa longa<input id="cycles" type="number" min="1" max="12" required></label></div><small id="cycleHelp"></small><button type="button" id="testPomodoro" class="secondary wide">Testar alerta do Pomodoro</button></fieldset>
+   <div id="reminderFields"><fieldset><legend>Intervalo aleatório (min)</legend><div class="row"><label>Mínimo<input id="min" type="number" min="1" max="1440" required></label><label>Máximo<input id="max" type="number" min="1" max="1440" required></label></div></fieldset><button type="button" id="testReminder" class="secondary wide">Testar lembrete</button></div>
+   <label id="randomMessagesField" class="check"><input type="checkbox" id="randomMessages"> Sortear frases do Sapobobo</label>
+   <label id="fixedMessageField" hidden>Mensagem fixa<textarea id="message" maxlength="250" rows="2" required></textarea></label>
+   <details id="advancedOptions" class="advanced-group"><summary>Outras opções</summary>
+<details id="pageNoticeOptions" class="options"><summary>Aviso na página</summary><label>Título dos lembretes<input id="title" maxlength="80" required></label><label class="check"><input type="checkbox" id="autoOpen"> Mostrar sapo no centro da página</label><small>O aviso mostra apenas o sapo e a mensagem. Os controles ficam no painel da extensão.</small></details>
+<div id="pomodoroOptions" hidden>
+     <details class="options"><summary>Contador e etapas</summary>
+      <label class="check"><input type="checkbox" id="manualAdvance"> Eu inicio a próxima etapa</label><small>Se ativado, o próximo foco ou descanso aguarda você começar pelo painel.</small>
+      <label class="check"><input type="checkbox" id="showTimer"> Mostrar contador na página</label>
+      <label>Posição<select id="timerPosition"><option value="top-right">Superior direito</option><option value="top-left">Superior esquerdo</option><option value="bottom-right">Inferior direito</option><option value="bottom-left">Inferior esquerdo</option></select></label>
+     </details>
+    </div>
+<div id="reminderOptions">
+<details class="options"><summary>Dias e horários</summary>
+      <label class="check"><input type="checkbox" id="workSchedule"> Limitar dias e horários dos lembretes</label>
+      <div id="scheduleFields"><div class="weekdays"><label class="check"><input id="weekday1" type="checkbox">Seg</label><label class="check"><input id="weekday2" type="checkbox">Ter</label><label class="check"><input id="weekday3" type="checkbox">Qua</label><label class="check"><input id="weekday4" type="checkbox">Qui</label><label class="check"><input id="weekday5" type="checkbox">Sex</label><label class="check"><input id="weekday6" type="checkbox">Sáb</label><label class="check"><input id="weekday0" type="checkbox">Dom</label></div><div class="row"><label>Das<input id="windowStart" type="time" required></label><label>Até<input id="windowEnd" type="time" required></label></div><small>Horário local. Faixas noturnas pertencem ao dia de início.</small></div>
+     </details>
+<details class="options"><summary>Frequência por horário</summary>
+      <label class="check"><input type="checkbox" id="boost"> Usar outra frequência em uma faixa do dia</label>
+      <div id="boostFields"><div class="row"><label>Das<input id="start" type="time" required></label><label>Até<input id="end" type="time" required></label></div><div class="row"><label>Mínimo (min)<input id="boostMin" type="number" min="1" max="1440" required></label><label>Máximo (min)<input id="boostMax" type="number" min="1" max="1440" required></label></div></div>
+     </details>
+</div>
+<details class="options"><summary>Som</summary><label class="check"><input type="checkbox" id="soundEnabled"> Tocar um som curto nos alertas</label><div id="soundFields"><label>Volume: <output id="volumeLabel">60%</output><input type="range" id="volume" min="0" max="100" step="1"></label><button type="button" class="secondary" id="soundTest">Ouvir teste</button></div></details>
+</details>
+   <button id="save" type="submit" class="wide">Salvar configurações</button><small id="saveHelp">Alterações só valem após salvar.</small>
+  </form>
+ </details>
+ 
+ <footer><small>Dados salvos neste computador.</small></footer>
+</main><script src="common.js"></script><script src="popup.js"></script>
+</body></html>
